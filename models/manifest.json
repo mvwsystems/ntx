@@ -1,0 +1,38 @@
+{
+  "boat-motor.glb": {
+    "bytes": 51229108,
+    "sha256": "aa0db3cbbfeb1fe34af2d50e08dd17bcb5960ea7255ccbde3874793cf39ec86c",
+    "parts": 14,
+    "meshes": 1,
+    "nodes": 1,
+    "triangles": 4986174,
+    "requiredExtensions": [
+      "KHR_mesh_quantization",
+      "EXT_meshopt_compression"
+    ]
+  },
+  "industrial-pipe.glb": {
+    "bytes": 38348284,
+    "sha256": "2f1cf38e777fbb1f0c418c6669b0ec244d84535a97b8059880c305322c7cc9b1",
+    "parts": 11,
+    "meshes": 1,
+    "nodes": 1,
+    "triangles": 4998206,
+    "requiredExtensions": [
+      "KHR_mesh_quantization",
+      "EXT_meshopt_compression"
+    ]
+  },
+  "metal-manifold.glb": {
+    "bytes": 39886572,
+    "sha256": "fb37193f6402d6101222d72159ae7f43bf5b84f3594f9ccd6437cb662623f21e",
+    "parts": 11,
+    "meshes": 1,
+    "nodes": 1,
+    "triangles": 4972728,
+    "requiredExtensions": [
+      "KHR_mesh_quantization",
+      "EXT_meshopt_compression"
+    ]
+  }
+}

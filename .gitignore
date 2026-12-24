@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+/models/boat-motor.glb
+/models/metal-manifold.glb
+/models/industrial-pipe.glb
+/models/.*.tmp

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<!-- NTX BOATWORKS  |  TURBO PERFORMANCE SYSTEM
+  Standalone: open this file in a WebGL 2 browser. Scroll, or select a rail stop.
+  Host integration:
+    1. Mount the #ntx section once. Include its styles, asset tags and fonts.
+    2. Import the libraries through your bundler or keep libraries() and the import map.
+    3. Call mountEngine(sectionElement, deps) after DOM mount. It returns a Promise
+       resolving to a disposer. Call it on route exit and before remounting.
+    4. Set data-model-url for a custom GLB in the optional 3D schematic.
+  The main view uses masked workshop photography. The 3D geometry and hose
+  positions are illustrative. Pressure and power figures are targets.
+  All binary assets and the offline vendor build are at the bottom of the file.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080a">
+<title>Turbo Performance System — NTX Boatworks</title>
+<style>
+{{file:src/styles.css}}</style>
+<!-- Pin compatible versions when upgrading the renderer or animation stack. -->
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js","gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js"}}
+</script>
+</head>
+<body style="margin:0;background:#07080a">
+<section id="ntx" aria-label="NTX Boatworks interactive engine">
+ <div class="stage relative isolate overflow-hidden">
+  <div class="field absolute inset-0 pointer-events-none"></div>
+  <svg class="dial absolute pointer-events-none" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+  <div id="viewport" class="absolute inset-0" aria-label="Three-dimensional engine. Drag horizontally to rotate. Scroll to separate the parts." role="img"></div>
+  <div class="loading absolute" role="status">Preparing engine</div>
+  <header class="absolute flex items-center justify-between">
+   <div class="brand flex items-center" aria-label="NTX Boatworks // Engineered Performance">
+    <canvas id="wordmark" width="1040" height="242" role="img" aria-label="NTX Boatworks"></canvas>
+    <span class="strap"><b>//</b> Engineered Performance</span>
+   </div>
+   <div class="switch flex" role="group" aria-label="Thermal flow toggle">
+    <button type="button" aria-pressed="true" data-mode="hardware" aria-label="Hardware explosion">
+     <svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+     <span>Hardware<span class="long"> explosion</span></span>
+    </button>
+    <button type="button" aria-pressed="false" data-mode="flow" aria-label="Thermal flow circuit">
+     <svg viewBox="0 0 24 24"><path d="M2 6h8c5 0 3 12 8 12h4M2 18h6c5 0 4-12 9-12h5M19 3l3 3-3 3M19 15l3 3-3 3"/></svg>
+     <span>Thermal flow<span class="long"> circuit</span></span>
+    </button>
+   </div>
+  </header>
+  <div class="intro absolute pointer-events-none">
+   <div class="eyebrow flex items-center">Vanguard <i></i> 993cc V-Twin</div>
+   <h1>Turbo <br>Performance<br><span>System</span><em>.</em></h1>
+   <div class="numbers flex">
+    <div><strong>75–95 <small>HP</small></strong><span>Power target</span></div>
+    <div><strong>8–10 <small>PSI</small></strong><span>Boost target</span></div>
+   </div>
+  </div>
+  <div class="smallhead absolute pointer-events-none"><div class="eyebrow flex items-center">02 / Subsystem breakdown</div><strong>Tap a part to inspect</strong></div>
+  <nav class="index absolute" aria-label="Inspect a subsystem" inert>
+   <div class="eyebrow flex items-center">Subsystem breakdown</div>
+   <div id="parts"></div>
+  </nav>
+  <nav class="progress absolute flex flex-col justify-between" aria-label="Scroll phases">
+   <div class="rail absolute"><i></i></div>
+   <button type="button" data-at="0" aria-current="step"><span>Assembled</span>01</button>
+   <button type="button" data-at=".5"><span>Subsystem breakdown</span>02</button>
+   <button type="button" data-at="1"><span>Reassembled</span>03</button>
+  </nav>
+  <div id="pins" class="absolute inset-0 pointer-events-none" inert></div>
+  <aside class="loop absolute" hidden aria-label="Liquid cooling sequence">
+    <div class="eyebrow flex items-center">Closed coolant loop</div>
+    <h2>Thermal flow<em>.</em></h2>
+    <div class="steps">
+     <button data-step="0" style="--in:#ff7a2c;--out:#51dbf8"><b>01</b><span>1 L aluminum reservoir</span></button>
+     <button data-step="1" style="--in:#51dbf8;--out:#51dbf8"><b>02</b><span>Pump</span></button>
+     <button data-step="2" style="--in:#51dbf8;--out:#266bff"><b>03</b><span>Front-Mounted Cooler</span></button>
+     <button data-step="3" style="--in:#266bff;--out:#ff7a2c"><b>04</b><span>Intercooler</span></button>
+     <div class="backline">↳ &nbsp; Warm return to reservoir</div>
+    </div>
+    <div class="explain" aria-live="polite"></div>
+    <div class="key"><span>Warm return</span><span>Pump feed</span><span>Cold supply</span></div>
+    <div class="air"><b>Charge air</b> &nbsp; Turbo → intercooler → intake</div>
+  </aside>
+  <svg class="leader absolute inset-0 pointer-events-none" width="100%" height="100%" aria-hidden="true"><path fill="none"/><circle r="4"/></svg>
+  <aside id="card" class="glass absolute" aria-live="polite" aria-atomic="true" hidden>
+   <div class="cardline flex items-center justify-between">
+    <span id="ref"></span>
+    <button type="button" class="icon" id="closeCard" aria-label="Dismiss specification"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+   </div>
+   <div class="gallery"><button type="button" id="zoom" aria-label="Enlarge photo"></button><div class="pager"><button type="button" data-direction="-1" aria-label="Previous photo">‹</button><span class="shotlabel"></span><button type="button" data-direction="1" aria-label="Next photo">›</button></div></div>
+   <h2></h2><div class="specs"></div><div class="copy" tabindex="0" aria-label="Component description"></div>
+   <button id="read" type="button">Click part for full details +</button>
+   <div class="siblings"><button type="button" data-sibling="-1">← Previous</button><button class="more" type="button">Read on ↓</button><button type="button" data-sibling="1">Next part →</button></div>
+  </aside>
+  <dialog id="lightbox" aria-label="Component photos"><button id="dismiss" type="button" aria-label="Close enlarged photo">×</button><div id="large"></div><div class="pager"><button type="button" data-direction="-1" aria-label="Previous photo">‹</button><span class="shotlabel"></span><button type="button" data-direction="1" aria-label="Next photo">›</button></div></dialog>
+  <footer class="absolute flex items-center justify-between">
+   <button type="button" id="jump"><span class="scrollIcon"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><span id="hint">Scroll to explode</span></button>
+   <div class="flex items-center viewTools">
+    <button type="button" id="orbit" title="Rotate view 30 degrees" aria-label="Rotate view 30 degrees"><svg viewBox="0 0 28 24"><path d="M6 7c-3 1-5 3-5 5 0 4 6 6 13 6s13-2 13-6-6-6-13-6H9m4-4L9 6l4 4M14 15v6"/></svg><span>Drag to orbit</span></button>
+    <button id="scheme" type="button" aria-pressed="false">3D schematic</button>
+    <button type="button" class="icon" id="reset" title="Reset camera and selection" aria-label="Reset camera and selection"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg></button>
+   </div>
+  </footer>
+  <noscript>Enable JavaScript to explore the NTX Boatworks engine.</noscript>
+ </div>
+</section>
+<script type="module">
+{{file:src/js/bootstrap.js}}{{file:src/js/components.js}}{{file:src/js/brand.js}}{{file:src/js/photography.js}}{{file:src/js/scene.js}}{{file:src/js/geometry.js}}{{file:src/js/model.js}}{{file:src/js/flow-3d.js}}{{file:src/js/state.js}}{{file:src/js/circuit.js}}{{file:src/js/inspection.js}}{{file:src/js/controls.js}}{{file:src/js/render.js}}</script>
+<!-- Embedded distribution copies & license notices. The complete app is above. -->
+<style>
+@font-face{font-family:Display;src:url(data:font/woff2;base64,{{base64:assets/fonts/display.woff2}}) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Space;src:url(data:font/woff2;base64,{{base64:assets/fonts/space.woff2}}) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Plex;src:url(data:font/woff;base64,{{base64:assets/fonts/plex.woff}}) format("woff");font-weight:500;font-display:swap}
+</style>
+<script type="text/plain" id="ntx-brand-asset">data:image/webp;base64,{{base64:assets/ntx-logo.webp}}</script>
+<script type="application/json" id="ntx-photos">{"side": "data:image/jpeg;base64,{{base64:assets/photos/side.jpeg}}", "back": "data:image/jpeg;base64,{{base64:assets/photos/back.jpeg}}", "front": "data:image/jpeg;base64,{{base64:assets/photos/front.jpeg}}", "heads": "data:image/webp;base64,{{base64:assets/photos/heads.webp}}", "motor": "data:image/webp;base64,{{base64:assets/photos/motor.webp}}", "inlet": "data:image/webp;base64,{{base64:assets/photos/inlet.webp}}", "outlet": "data:image/webp;base64,{{base64:assets/photos/outlet.webp}}"}</script>
+<script type="text/plain" id="ntx-vendor">{{file:vendor/runtime.mjs}}</script>
+<script type="text/plain" id="ntx-credits">{{file:vendor/THIRD-PARTY.txt}}</script>
+</body>
+</html>

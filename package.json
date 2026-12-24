@@ -1,0 +1,15 @@
+{
+  "name": "ntx-turbo-performance",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "models": "node scripts/models.mjs",
+    "build": "node scripts/build.mjs",
+    "setup": "npm run models && npm run build",
+    "check": "node scripts/build.mjs --check && node scripts/models.mjs --check",
+    "test": "npm run check && node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -2,6 +2,17 @@
 
 An interactive walkthrough of the 993 cc Vanguard V-twin. Open `index.html` in a modern browser or serve this directory from a static host. The single HTML file contains the page source, photos, fonts and bundled runtime. No build step is required.
 
+## Start development
+
+Use Node.js 20 or later. Run `npm run setup` from the repository root. It restores the original GLB models and builds the standalone page without installing packages or contacting a file host.
+
+- Edit the files under `src/`. The JavaScript files are ordered fragments of one module. Their order is defined in `src/index.template.html`.
+- Run `npm run build` after edits and commit the regenerated `index.html` with your changes.
+- Run `npm run check` to verify the page and the model data.
+- Read [CLAUDE.md](CLAUDE.md) for the project map and [models/README.md](models/README.md) for the supplied files.
+
+For static hosting, only the built `index.html` is needed for the current experience.
+
 ## Explore the engine
 
 - Scroll through assembly, inspection and reassembly, or use the three numbered stops.
@@ -11,9 +22,9 @@ An interactive walkthrough of the 993 cc Vanguard V-twin. Open `index.html` in a
 
 The power and boost figures are targets.
 
-## Integrate a model
+## Integrate a segmented assembly
 
-The page runs without an external model. To substitute a GLB, set `data-model-url` on `#ntx` and serve the page and model over HTTP. The loader expects these named groups with a common engine origin.
+The photo viewer and procedural schematic work independently of the three source models. Each source model contains one mesh. The animation needs a segmented assembly. To substitute a GLB, set `data-model-url` on `#ntx` and serve the page and model over HTTP. The loader expects these named groups with a common engine origin.
 
 - `Garrett_Turbocharger`
 - `Air_To_Water_Charge_Cooler`
@@ -30,9 +41,9 @@ Check the hotspot anchors, hose endpoints and separation distances against the m
 With Node.js and npm available, run the following from the repository root.
 
 ```sh
-npm install --no-save --package-lock=false playwright@1.62.1
+npm install
 npx playwright install chromium
-node tests/smoke.cjs
+npm test
 ```
 
 The test checks eight inspection points, gallery navigation, dismissal, the four cooling stages and the scroll controls at desktop and mobile viewport sizes. Set `CHROMIUM_PATH` to use an existing Chromium executable.
